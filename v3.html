@@ -2,9 +2,9 @@
 <html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Builty — студия веб-продуктов</title>
-<meta name="description" content="Builty собирает рабочие веб-продукты: сайты, магазины, сервисы и Telegram Mini Apps.">
+<meta name="description" content="Builty строит цифровые продукты нового поколения: сайты, магазины, сервисы и Telegram Mini Apps.">
 <style>
-:root{--bg:#fff;--bg2:#f2f2f4;--ink:#111;--mute:#6b6b73;--line:#dcdce0;--accent:#0b1f4d;--pad:6vw;--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{--bg:#fff;--bg2:#f2f2f4;--ink:#111;--mute:#6b6b73;--line:#dcdce0;--accent:#0057FF;--pad:6vw;--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -14,20 +14,22 @@ header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-betwe
 header nav{display:flex;gap:32px;font-size:14px;color:var(--mute)}header nav a:hover{color:var(--ink)}
 .btn{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:12px 28px;font-weight:600;font-size:14px;transition:.2s}
 .btn.fill{background:var(--ink);color:#fff}.btn:hover{transform:translateY(-2px)}
+.btn.accent{background:var(--accent);border-color:var(--accent);color:#fff;padding:20px 46px;font-size:18px;box-shadow:0 10px 28px rgba(0,87,255,.28)}
+.btn.accent:hover{box-shadow:0 14px 34px rgba(0,87,255,.4)}
 .label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:28px}
 #hero{min-height:calc(100vh - 66px);display:grid;grid-template-columns:1fr 1.05fr;gap:4vw;align-items:center;padding-top:40px;padding-bottom:40px}
 .hl{display:flex;flex-direction:column;gap:28px}
 #hero h1{font-size:clamp(60px,10vw,170px);line-height:.88;letter-spacing:-.04em;font-weight:800;opacity:0;transform:translateY(20px);transition:1s .1s}
-#hero p{font-size:clamp(18px,1.8vw,24px);max-width:420px;opacity:0;transform:translateY(20px);transition:1s .3s}
+#hero p{font-size:clamp(18px,1.8vw,24px);max-width:460px;opacity:0;transform:translateY(20px);transition:1s .3s}
 #hero .cta{opacity:0;transform:translateY(20px);transition:1s .5s}
 #hero.done h1,#hero.done p,#hero.done .cta{opacity:1;transform:none}
 #scene{width:100%;cursor:pointer}
 #scene svg{width:100%;height:auto;display:block;max-height:78vh}
 .b{fill:var(--ink);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
-.w{fill:#fff;transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0)}
+.t{fill:#fff;font-family:var(--font);font-weight:700;opacity:0;letter-spacing:-.01em}
 .play .b{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
-.play .w{animation:wr .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
-@keyframes up{to{transform:scaleY(1)}}@keyframes wr{to{transform:scaleX(1)}}
+.play .t{animation:tin .6s ease forwards;animation-delay:var(--d)}
+@keyframes up{to{transform:scaleY(1)}}@keyframes tin{to{opacity:1}}
 .crane{stroke:var(--ink);stroke-width:.6;fill:none;opacity:0}.play .crane{animation:fade .6s forwards;animation-delay:var(--d)}
 @keyframes fade{to{opacity:.35}}
 #about{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
@@ -69,11 +71,11 @@ footer{padding:22px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 .sd.sw .in{animation:sw .45s}@keyframes sw{from{opacity:0;transform:translateY(10px)}}
 @media(max-width:900px){#services{grid-template-columns:1fr}}
 @media(max-width:900px){header nav{display:none}section{padding:70px var(--pad)}#hero{grid-template-columns:1fr;min-height:0;padding-top:30px}#about{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:1fr 1fr}.card{flex-basis:78vw}.arrow{width:40px;height:40px}}
-@media(prefers-reduced-motion:reduce){.b,.w{transform:none!important;animation:none!important}#hero h1,#hero p,#hero .cta{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.b{transform:none!important;animation:none!important}.t{opacity:1!important;animation:none!important}#hero h1,#hero p,#hero .cta{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <header><a href="#" class="logo">BUILTY</a><nav><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#process">Процесс</a><a href="#contact">Контакт</a></nav><a href="https://t.me/builty" class="btn">Написать</a></header>
 
-<section id="hero"><div class="hl"><h1>Builty</h1><p>Веб-продукты, которые работают.</p><div class="cta"><a href="https://t.me/builty" class="btn fill">Написать</a></div></div>
+<section id="hero"><div class="hl"><h1>Builty</h1><p>Строим цифровые продукты нового поколения.</p><div class="cta"><a href="https://t.me/builty" class="btn accent">Оставить заявку</a></div></div>
 <div id="scene" title="Повторить"><svg viewBox="0 0 120 100" id="svg" aria-hidden="true"></svg></div></section>
 
 <section id="about"><h2>Мы собираем веб-продукты, а не картинки.</h2>
@@ -96,26 +98,26 @@ footer{padding:22px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
-/* стадии стройки: фундамент -> этаж 1 -> этаж 2 -> шапка -> крыша -> детали */
 const S=[
- [[0,94,120,6]],
- [[4,72,34,20],[43,72,34,20],[82,72,34,20]],
- [[4,34,112,34]],
- [[4,14,30,16],[40,14,16,16],[60,14,16,16],[80,14,16,16],[100,14,16,16]],
- [[4,4,112,6],[52,0,16,4]]];
-const W=[[10,80,18,2.2],[10,85,10,2.2],[48,80,18,2.2],[48,85,10,2.2],[87,80,18,2.2],[87,85,10,2.2],
- [10,44,60,3],[10,51,44,3],[10,58,24,3],[10,20,14,2.4]];
+ [[0,94,120,6,1.5]],
+ [[4,72,34,20,2.5],[43,72,34,20,2.5],[82,72,34,20,2.5]],
+ [[4,34,112,34,3]],
+ [[4,14,30,16,2.5],[40,14,16,16,2.5],[60,14,16,16,2.5],[80,14,16,16,2.5],[100,14,16,16,2.5]],
+ [[4,4,112,6,1.5],[52,0,16,4,1.5]]];
+const L=[["Лендинги",8,82,4.2],["Магазины",47,82,4.2],["Mini Apps",86,82,4.2],
+ ["ИИ решения",10,47,9],["Сервисы и MVP",10,59,4.2],
+ ["Дизайн",8,22,4],["MVP",43,22,3.2],["API",63,22,3.2],["CRM",83,22,3.2],["SEO",103,22,3.2]];
 const svg=$('svg');
 function build(){svg.innerHTML='';
  const cl=document.createElementNS(NS,'path');cl.setAttribute('d','M2 94V0M118 94V0');cl.setAttribute('class','crane');cl.style.setProperty('--d','0s');svg.appendChild(cl);
  let t=.2;
- S.forEach(st=>{st.forEach(([x,y,w,h],i)=>{const r=document.createElementNS(NS,'rect');
-  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('class','b');
+ S.forEach(st=>{st.forEach(([x,y,w,h,rx],i)=>{const r=document.createElementNS(NS,'rect');
+  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',rx);r.setAttribute('class','b');
   r.style.setProperty('--d',(t+i*.12).toFixed(2)+'s');svg.appendChild(r)});t+=.75});
- W.forEach(([x,y,w,h],i)=>{const r=document.createElementNS(NS,'rect');
-  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',1);r.setAttribute('class','w');
-  r.style.setProperty('--d',(t+.2+i*.1).toFixed(2)+'s');svg.appendChild(r)});
- return t+.2+W.length*.1}
+ L.forEach(([s,x,y,fs],i)=>{const e=document.createElementNS(NS,'text');
+  e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('font-size',fs);e.setAttribute('dy','.35em');e.setAttribute('class','t');e.textContent=s;
+  e.style.setProperty('--d',(t+.1+i*.1).toFixed(2)+'s');svg.appendChild(e)});
+ return t+.1+L.length*.1}
 function play(){const hero=$('hero');hero.classList.remove('done');svg.classList.remove('play');
  const total=build();void svg.getBoundingClientRect();svg.classList.add('play');
  clearTimeout(play.t);play.t=setTimeout(()=>hero.classList.add('done'),total*1000)}
@@ -131,7 +133,6 @@ function sv(i){[...ul.children].forEach((l,j)=>l.classList.toggle('on',j==i));
  $('sdt').textContent=String(i+1).padStart(2,'0')+' / '+String(SV.length).padStart(2,'0');$('sdp').textContent=SV[i][1];$('sdo').textContent=SV[i][2];
  const e=$('sd');e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw');e.querySelector('.blk').style.transform='rotate('+(14+i*22)+'deg)'}
 SV.forEach((x,i)=>{const l=document.createElement('li');l.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+x[0];l.onmouseenter=l.onclick=()=>sv(i);ul.appendChild(l)});sv(0);
-/* слайдер работ */
 const P=[["Проект 01","Telegram Mini App"],["Проект 02","Интернет-магазин"],["Проект 03","Веб-сервис"],["Проект 04","Сайт"],["Проект 05","MVP"],["Проект 06","Сайт"]];
 const tr=$('track');
 P.forEach(([n,t],i)=>{const c=document.createElement('div');c.className='card';
