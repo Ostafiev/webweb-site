@@ -27,9 +27,16 @@ header nav{display:flex;gap:32px;font-size:14px;color:var(--mute)}header nav a:h
 #scene svg{width:100%;height:auto;display:block;max-height:78vh}
 .b{fill:var(--ink);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
 .t{fill:#fff;font-family:var(--font);font-weight:700;opacity:0;letter-spacing:-.01em}
+.t.tight{font-weight:800;letter-spacing:0}
+.dr{stroke:#fff;stroke-width:1;stroke-linecap:round;fill:none;opacity:0}
+.dd{fill:#fff;opacity:0}
 .play .b{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
 .play .t{animation:tin .6s ease forwards;animation-delay:var(--d)}
+.play .dr{animation:drip var(--du) cubic-bezier(.5,.05,.4,1) forwards;animation-delay:var(--d)}
+.play .dd{animation:dropm var(--du) cubic-bezier(.5,.05,.4,1) forwards;animation-delay:var(--d)}
 @keyframes up{to{transform:scaleY(1)}}@keyframes tin{to{opacity:1}}
+@keyframes drip{from{opacity:1;stroke-dashoffset:var(--l)}to{opacity:1;stroke-dashoffset:0}}
+@keyframes dropm{0%{opacity:0;transform:translateY(0)}3%{opacity:1}100%{opacity:1;transform:translateY(var(--l))}}
 .crane{stroke:var(--ink);stroke-width:.6;fill:none;opacity:0}.play .crane{animation:fade .6s forwards;animation-delay:var(--d)}
 @keyframes fade{to{opacity:.35}}
 #about{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
@@ -71,7 +78,7 @@ footer{padding:22px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 .sd.sw .in{animation:sw .45s}@keyframes sw{from{opacity:0;transform:translateY(10px)}}
 @media(max-width:900px){#services{grid-template-columns:1fr}}
 @media(max-width:900px){header nav{display:none}section{padding:70px var(--pad)}#hero{grid-template-columns:1fr;min-height:0;padding-top:30px}#about{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:1fr 1fr}.card{flex-basis:78vw}.arrow{width:40px;height:40px}}
-@media(prefers-reduced-motion:reduce){.b{transform:none!important;animation:none!important}.t{opacity:1!important;animation:none!important}#hero h1,#hero p,#hero .cta{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.b{transform:none!important;animation:none!important}.t{opacity:1!important;animation:none!important}.dr{opacity:1!important;stroke-dashoffset:0!important;animation:none!important}.dd{opacity:1!important;transform:translateY(var(--l))!important;animation:none!important}#hero h1,#hero p,#hero .cta{opacity:1;transform:none;transition:none}}
 </style></head><body>
 <header><a href="#" class="logo">BUILTY</a><nav><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#process">Процесс</a><a href="#contact">Контакт</a></nav><a href="https://t.me/builty" class="btn">Написать</a></header>
 
@@ -106,18 +113,30 @@ const S=[
  [[4,4,112,6,1.5],[52,0,16,4,1.5]]];
 const L=[["Лендинги",8,82,4.2],["Магазины",47,82,4.2],["Mini Apps",86,82,4.2],
  ["ИИ решения",10,47,9],["Сервисы и MVP",10,59,4.2],
- ["Дизайн",8,22,4],["MVP",43,22,3.2],["API",63,22,3.2],["CRM",83,22,3.2],["SEO",103,22,3.2]];
+ ["Дизайн",6.5,21.5,6.4,23],["MVP",42,21.5,5,12],["API",62,21.5,5,12],["CRM",82,21.5,5,12],["SEO",102,21.5,5,12]];
+const D=[[10,23.5,4.5],[16.5,23.5,3],[24,23.5,5],[30,23.5,2.6],
+ [44.5,23,4],[50,23,5.2],[54,23,2.8],
+ [64.5,23,3.2],[69,23,5],[74,23,3.8],
+ [84,23,4.6],[89,23,2.8],[94,23,5],
+ [104,23,3.4],[108,23,5.2],[113.5,23,3]];
 const svg=$('svg');
+function el(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
 function build(){svg.innerHTML='';
- const cl=document.createElementNS(NS,'path');cl.setAttribute('d','M2 94V0M118 94V0');cl.setAttribute('class','crane');cl.style.setProperty('--d','0s');svg.appendChild(cl);
+ const cl=el('path',{d:'M2 94V0M118 94V0','class':'crane'});cl.style.setProperty('--d','0s');svg.appendChild(cl);
  let t=.2;
- S.forEach(st=>{st.forEach(([x,y,w,h,rx],i)=>{const r=document.createElementNS(NS,'rect');
-  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',rx);r.setAttribute('class','b');
+ S.forEach(st=>{st.forEach(([x,y,w,h,rx],i)=>{const r=el('rect',{x,y,width:w,height:h,rx,'class':'b'});
   r.style.setProperty('--d',(t+i*.12).toFixed(2)+'s');svg.appendChild(r)});t+=.75});
- L.forEach(([s,x,y,fs],i)=>{const e=document.createElementNS(NS,'text');
-  e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('font-size',fs);e.setAttribute('dy','.35em');e.setAttribute('class','t');e.textContent=s;
-  e.style.setProperty('--d',(t+.1+i*.1).toFixed(2)+'s');svg.appendChild(e)});
- return t+.1+L.length*.1}
+ L.forEach(([s,x,y,fs,tl],i)=>{const a={x,y,'font-size':fs,dy:'.35em','class':'t'};
+  if(tl){a.textLength=tl;a.lengthAdjust='spacingAndGlyphs';a['class']='t tight'}
+  const e=el('text',a);e.textContent=s;e.style.setProperty('--d',(t+.1+i*.1).toFixed(2)+'s');svg.appendChild(e)});
+ const done=t+.1+L.length*.1;
+ D.forEach(([x,y,l],i)=>{const du=(6+(i%4)*1.4).toFixed(1)+'s',dl=(done+.6+i*.55).toFixed(2)+'s';
+  const ln=el('line',{x1:x,y1:y,x2:x,y2:y+l,'class':'dr'});
+  ln.style.strokeDasharray=l+' '+(l+5);ln.style.strokeDashoffset=l;
+  ln.style.setProperty('--l',l);ln.style.setProperty('--du',du);ln.style.setProperty('--d',dl);svg.appendChild(ln);
+  const c=el('circle',{cx:x,cy:y,r:.9,'class':'dd'});
+  c.style.setProperty('--l',l+'px');c.style.setProperty('--du',du);c.style.setProperty('--d',dl);svg.appendChild(c)});
+ return done}
 function play(){const hero=$('hero');hero.classList.remove('done');svg.classList.remove('play');
  const total=build();void svg.getBoundingClientRect();svg.classList.add('play');
  clearTimeout(play.t);play.t=setTimeout(()=>hero.classList.add('done'),total*1000)}
