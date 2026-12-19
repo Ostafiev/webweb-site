@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builty — студия веб-продуктов</title>
+<meta name="description" content="Builty собирает рабочие веб-продукты: сайты, магазины, сервисы и Telegram Mini Apps.">
+<style>
+:root{--bg:#fff;--bg2:#f2f2f4;--ink:#111;--mute:#6b6b73;--line:#dcdce0;--accent:#0b1f4d;--pad:6vw;--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+section{padding:110px var(--pad)}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.18em}
+header nav{display:flex;gap:32px;font-size:14px;color:var(--mute)}header nav a:hover{color:var(--ink)}
+.btn{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:12px 28px;font-weight:600;font-size:14px;transition:.2s}
+.btn.fill{background:var(--ink);color:#fff}.btn:hover{transform:translateY(-2px)}
+.label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:28px}
+#hero{min-height:calc(100vh - 66px);display:grid;grid-template-columns:1fr 1.05fr;gap:4vw;align-items:center;padding-top:40px;padding-bottom:40px}
+.hl{display:flex;flex-direction:column;gap:28px}
+#hero h1{font-size:clamp(60px,10vw,170px);line-height:.88;letter-spacing:-.04em;font-weight:800;opacity:0;transform:translateY(20px);transition:1s .1s}
+#hero p{font-size:clamp(18px,1.8vw,24px);max-width:420px;opacity:0;transform:translateY(20px);transition:1s .3s}
+#hero .cta{opacity:0;transform:translateY(20px);transition:1s .5s}
+#hero.done h1,#hero.done p,#hero.done .cta{opacity:1;transform:none}
+#scene{width:100%;cursor:pointer}
+#scene svg{width:100%;height:auto;display:block;max-height:78vh}
+.b{fill:var(--ink);transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+.w{fill:#fff;transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0)}
+.play .b{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+.play .w{animation:wr .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+@keyframes up{to{transform:scaleY(1)}}@keyframes wr{to{transform:scaleX(1)}}
+.crane{stroke:var(--ink);stroke-width:.6;fill:none;opacity:0}.play .crane{animation:fade .6s forwards;animation-delay:var(--d)}
+@keyframes fade{to{opacity:.35}}
+#about{background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+#about h2{font-size:clamp(30px,4.4vw,64px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+#about p{font-size:clamp(16px,1.4vw,19px);color:#2a2a30;max-width:520px;margin-bottom:22px}
+#about ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+#about li{border:1.5px solid var(--ink);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600}
+#works{padding-right:0}
+.whead{display:flex;justify-content:space-between;align-items:end;padding-right:var(--pad);margin-bottom:34px}
+.whead .label{margin:0}.ctrl{display:flex;gap:10px}
+.arrow{width:48px;height:48px;border:1.5px solid var(--ink);border-radius:50%;font-size:20px;transition:.2s}.arrow:hover{background:var(--ink);color:#fff}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-right:var(--pad);cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 calc((100vw - var(--pad) * 2 - 40px) / 3);scroll-snap-align:start}
+.shot{aspect-ratio:4/3;background:var(--ink);border-radius:12px;overflow:hidden;position:relative;display:grid;place-items:center;color:#fff}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot b{font-size:clamp(22px,3vw,40px);position:relative}
+.card .cap{display:flex;justify-content:space-between;margin-top:14px;font-size:15px}.card .cap span:last-child{color:var(--mute)}
+.bar{height:2px;background:var(--line);margin:30px var(--pad) 0 0;position:relative}.bar i{position:absolute;left:0;top:0;height:100%;background:var(--ink);width:30%;transition:.15s}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink)}
+.steps div{padding:22px 16px 0 0}.steps small{color:var(--mute)}.steps b{display:block;font-size:clamp(18px,2vw,28px);margin-top:6px}
+#terms,#prices{padding:60px var(--pad);border-top:1px solid var(--line)}#terms p,#prices p{font-size:clamp(16px,1.6vw,22px)}
+#contact{text-align:center;padding:140px var(--pad)}
+#contact a.big{font-size:clamp(40px,9vw,140px);font-weight:800;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+#contact .l{margin-top:34px;display:flex;gap:30px;justify-content:center;color:var(--mute)}
+footer{padding:22px var(--pad);border-top:1px solid var(--line);font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+#services{display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:stretch}
+.svc{list-style:none;display:flex;flex-direction:column}
+.svc li{display:flex;gap:18px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);font-size:clamp(24px,3.2vw,46px);font-weight:800;letter-spacing:-.02em;color:#b4b4bb;cursor:pointer;transition:.25s}
+.svc li:first-child{border-top:1px solid var(--line)}
+.svc li small{font-size:12px;font-weight:600;letter-spacing:.1em;color:inherit}
+.svc li:hover{color:#6b6b73}.svc li.on{color:var(--ink);padding-left:14px}
+.sd{background:var(--ink);color:#fff;border-radius:24px;padding:clamp(26px,3vw,48px);display:flex;flex-direction:column;justify-content:space-between;min-height:360px;position:relative;overflow:hidden}
+.sd .t{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+.sd p{font-size:clamp(20px,2.2vw,32px);line-height:1.25;font-weight:600;max-width:520px;margin:18px 0}
+.sd .o{border-top:1px solid rgba(255,255,255,.25);padding-top:16px;font-size:15px;opacity:.85}
+.sd .o b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;font-weight:600;margin-bottom:4px}
+.sd .blk{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border:22px solid #fff;opacity:.08;border-radius:30px;transform:rotate(14deg);transition:.5s}
+.sd.sw .in{animation:sw .45s}@keyframes sw{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:900px){#services{grid-template-columns:1fr}}
+@media(max-width:900px){header nav{display:none}section{padding:70px var(--pad)}#hero{grid-template-columns:1fr;min-height:0;padding-top:30px}#about{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:1fr 1fr}.card{flex-basis:78vw}.arrow{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.b,.w{transform:none!important;animation:none!important}#hero h1,#hero p,#hero .cta{opacity:1;transform:none;transition:none}}
+</style></head><body>
+<header><a href="#" class="logo">BUILTY</a><nav><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#process">Процесс</a><a href="#contact">Контакт</a></nav><a href="https://t.me/builty" class="btn">Написать</a></header>
+
+<section id="hero"><div class="hl"><h1>Builty</h1><p>Веб-продукты, которые работают.</p><div class="cta"><a href="https://t.me/builty" class="btn fill">Написать</a></div></div>
+<div id="scene" title="Повторить"><svg viewBox="0 0 120 100" id="svg" aria-hidden="true"></svg></div></section>
+
+<section id="about"><h2>Мы собираем веб-продукты, а не картинки.</h2>
+<div><p>Builty — студия, которая берёт задачу и доводит её до работающего результата: от прототипа до запуска и поддержки.</p><p>Делаем то, чем пользуются, а не то, что только выглядит.</p>
+<ul><li>Сайты</li><li>Магазины</li><li>Сервисы и MVP</li><li>Telegram Mini Apps</li></ul></div></section>
+
+<section id="services"><div><div class="label">Что делаем</div><ul class="svc" id="svc"></ul></div>
+<div class="sd" id="sd"><i class="blk"></i><div class="in"><div class="t" id="sdt"></div><p id="sdp"></p></div><div class="o"><b>На выходе</b><span id="sdo"></span></div></div></section>
+
+<section id="works"><div class="whead"><div class="label">Работы</div><div class="ctrl"><button class="arrow" id="pv">&#8249;</button><button class="arrow" id="nx">&#8250;</button></div></div>
+<div class="track" id="track"></div><div class="bar"><i id="bar"></i></div></section>
+
+<section id="process"><div class="label">Процесс</div>
+<div class="steps"><div><small>01</small><b>Задача</b></div><div><small>02</small><b>Прототип</b></div><div><small>03</small><b>Дизайн</b></div><div><small>04</small><b>Сборка</b></div><div><small>05</small><b>Запуск</b></div></div></section>
+
+<section id="terms"><div class="label">Условия</div><p>Исходники и права — ваши · Фиксированный состав работ · Поддержка 30 дней</p></section>
+<section id="prices"><div class="label">Цены</div><p>Сайты от 40 000 ₽ · Магазины от 120 000 ₽ · Сервисы и Mini Apps от 250 000 ₽</p></section>
+<section id="contact"><a class="big" href="https://t.me/builty">Обсудить проект</a><div class="l"><a href="https://t.me/builty">Telegram</a><a href="mailto:hello@builty.ru">hello@builty.ru</a></div></section>
+<footer><span>© 2026 Builty</span><span>Студия веб-продуктов</span></footer>
+
+<script>
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+/* стадии стройки: фундамент -> этаж 1 -> этаж 2 -> шапка -> крыша -> детали */
+const S=[
+ [[0,94,120,6]],
+ [[4,72,34,20],[43,72,34,20],[82,72,34,20]],
+ [[4,34,112,34]],
+ [[4,14,30,16],[40,14,16,16],[60,14,16,16],[80,14,16,16],[100,14,16,16]],
+ [[4,4,112,6],[52,0,16,4]]];
+const W=[[10,80,18,2.2],[10,85,10,2.2],[48,80,18,2.2],[48,85,10,2.2],[87,80,18,2.2],[87,85,10,2.2],
+ [10,44,60,3],[10,51,44,3],[10,58,24,3],[10,20,14,2.4]];
+const svg=$('svg');
+function build(){svg.innerHTML='';
+ const cl=document.createElementNS(NS,'path');cl.setAttribute('d','M2 94V0M118 94V0');cl.setAttribute('class','crane');cl.style.setProperty('--d','0s');svg.appendChild(cl);
+ let t=.2;
+ S.forEach(st=>{st.forEach(([x,y,w,h],i)=>{const r=document.createElementNS(NS,'rect');
+  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('class','b');
+  r.style.setProperty('--d',(t+i*.12).toFixed(2)+'s');svg.appendChild(r)});t+=.75});
+ W.forEach(([x,y,w,h],i)=>{const r=document.createElementNS(NS,'rect');
+  r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);r.setAttribute('rx',1);r.setAttribute('class','w');
+  r.style.setProperty('--d',(t+.2+i*.1).toFixed(2)+'s');svg.appendChild(r)});
+ return t+.2+W.length*.1}
+function play(){const hero=$('hero');hero.classList.remove('done');svg.classList.remove('play');
+ const total=build();void svg.getBoundingClientRect();svg.classList.add('play');
+ clearTimeout(play.t);play.t=setTimeout(()=>hero.classList.add('done'),total*1000)}
+$('scene').onclick=play;play();
+
+const SV=[["Корпоративные сайты","Многостраничные сайты с каталогом, блогом и SEO-структурой. Быстро, чисто, понятно клиентам.","сайт с заявками в вашу почту или CRM"],
+["Лендинги","Одностраничные сайты под рекламу и запуск услуги.","страница, которая собирает заявки"],
+["Интернет-магазины","Каталог, оплата, CRM и доставка.","магазин, принимающий оплату"],
+["Telegram Mini Apps","Запись, заказы и лояльность прямо в Telegram.","приложение в вашем боте"],
+["Веб-сервисы и MVP","Кабинеты, панели, внутренние системы.","рабочая первая версия для проверки идеи"]];
+const ul=$('svc');
+function sv(i){[...ul.children].forEach((l,j)=>l.classList.toggle('on',j==i));
+ $('sdt').textContent=String(i+1).padStart(2,'0')+' / '+String(SV.length).padStart(2,'0');$('sdp').textContent=SV[i][1];$('sdo').textContent=SV[i][2];
+ const e=$('sd');e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw');e.querySelector('.blk').style.transform='rotate('+(14+i*22)+'deg)'}
+SV.forEach((x,i)=>{const l=document.createElement('li');l.innerHTML='<small>'+String(i+1).padStart(2,'0')+'</small>'+x[0];l.onmouseenter=l.onclick=()=>sv(i);ul.appendChild(l)});sv(0);
+/* слайдер работ */
+const P=[["Проект 01","Telegram Mini App"],["Проект 02","Интернет-магазин"],["Проект 03","Веб-сервис"],["Проект 04","Сайт"],["Проект 05","MVP"],["Проект 06","Сайт"]];
+const tr=$('track');
+P.forEach(([n,t],i)=>{const c=document.createElement('div');c.className='card';
+ c.innerHTML='<div class="shot"><b>'+n+'</b></div><div class="cap"><span>'+n+'</span><span>'+t+'</span></div>';
+ const im=new Image();im.alt=n;im.onload=()=>c.querySelector('.shot').prepend(im);im.src='projects/0'+(i+1)+'.jpg';tr.appendChild(c)});
+const step=()=>tr.firstChild.getBoundingClientRect().width+20;
+$('pv').onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});
+$('nx').onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
+const upd=()=>{const m=tr.scrollWidth-tr.clientWidth;$('bar').style.width=(30+70*(m?tr.scrollLeft/m:0))+'%'};
+tr.addEventListener('scroll',upd);upd();
+let d=false,sx=0,sl=0;
+tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=true;sx=e.clientX;sl=tr.scrollLeft;tr.style.scrollSnapType='none'});
+addEventListener('pointerup',()=>{if(d){d=false;tr.style.scrollSnapType=''}});
+addEventListener('pointermove',e=>{if(d)tr.scrollLeft=sl-(e.clientX-sx)});
+</script></body></html>
