@@ -36,6 +36,10 @@ header nav{display:flex;gap:32px;font-size:14px;color:var(--mute)}header nav a:h
 #about p{font-size:clamp(16px,1.4vw,19px);color:#2a2a30;max-width:520px;margin-bottom:22px}
 #about ul{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 #about li{border:1.5px solid var(--ink);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:34px 0 30px;border-top:1px solid var(--ink)}
+.stats div{padding-top:18px}
+.stats b{display:block;font-size:clamp(32px,4vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.stats span{display:block;margin-top:8px;font-size:14px;color:var(--mute)}
 #works{padding-right:0}
 .whead{display:flex;justify-content:space-between;align-items:end;padding-right:var(--pad);margin-bottom:34px}
 .whead .label{margin:0}.ctrl{display:flex;gap:10px}
@@ -77,8 +81,9 @@ footer{padding:22px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 <section id="hero"><div class="hl"><h1>Builty</h1><p>Строим цифровые продукты нового поколения.</p><div class="cta"><a href="https://t.me/builty" class="btn accent">Оставить заявку</a></div></div>
 <div id="scene" title="Повторить"><svg viewBox="0 0 120 100" id="svg" aria-hidden="true"></svg></div></section>
 
-<section id="about"><h2>Мы собираем веб-продукты, а не картинки.</h2>
-<div><p>Builty — студия, которая берёт задачу и доводит её до работающего результата: от прототипа до запуска и поддержки.</p><p>Делаем то, чем пользуются, а не то, что только выглядит.</p>
+<section id="about"><h2>Строим цифровые продукты для роста бизнеса.</h2>
+<div><p>Builty берёт задачу и доводит её до работающего результата. Вы называете цель, мы продумываем решение, делаем дизайн, пишем код и подключаем ИИ там, где он экономит время и деньги. Отвечаем за результат на каждом этапе и остаёмся рядом после запуска.</p>
+<div class="stats"><div><b>6 лет</b><span>на рынке</span></div><div><b>50+</b><span>реализованных проектов</span></div><div><b>30 дней</b><span>поддержки после запуска</span></div></div>
 <ul><li>Сайты</li><li>Магазины</li><li>Сервисы и MVP</li><li>Telegram Mini Apps</li></ul></div></section>
 
 <section id="services"><div><div class="label">Что делаем</div><ul class="svc" id="svc"></ul></div>
