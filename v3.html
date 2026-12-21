@@ -9,9 +9,16 @@
 body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 section{padding:110px var(--pad)}
-header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.logo{font-weight:800;letter-spacing:.18em}
-header nav{display:flex;gap:32px;font-size:14px;color:var(--mute)}header nav a:hover{color:var(--ink)}
+header{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px var(--pad);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;letter-spacing:.18em;margin-right:-.18em}
+header .btn{justify-self:end}
+.mbtn{justify-self:start;display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:999px;padding:10px 20px;font-weight:600;font-size:14px;transition:.2s}
+.mbtn:hover{transform:translateY(-2px)}
+.mbtn i{display:block;width:16px;height:1.5px;background:var(--ink);box-shadow:0 5px 0 var(--ink);margin-bottom:5px}
+#menu{position:fixed;inset:0;z-index:15;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:80px var(--pad) 0;opacity:0;pointer-events:none;transition:opacity .3s}
+#menu.open{opacity:1;pointer-events:auto}
+#menu a{font-size:clamp(36px,7vw,90px);font-weight:800;letter-spacing:-.03em;line-height:1.1;transition:.2s}
+#menu a:hover{color:var(--mute);padding-left:10px}
 .btn{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:12px 28px;font-weight:600;font-size:14px;transition:.2s}
 .btn.fill{background:var(--ink);color:#fff}.btn:hover{transform:translateY(-2px)}
 .btn.accent{display:block;text-align:center;background:transparent;border:2px solid var(--ink);color:var(--ink);padding:20px 0;font-size:18px;border-radius:14px}
@@ -69,10 +76,11 @@ footer{padding:22px var(--pad);border-top:1px solid var(--line);font-size:12px;c
 .sd .blk{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border:22px solid #fff;opacity:.08;border-radius:30px;transform:rotate(14deg);transition:.5s}
 .sd.sw .in{animation:sw .45s}@keyframes sw{from{opacity:0;transform:translateY(10px)}}
 @media(max-width:900px){#services{grid-template-columns:1fr}}
-@media(max-width:900px){header nav{display:none}section{padding:70px var(--pad)}#hero{grid-template-columns:1fr;min-height:0;padding-top:30px}#about{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:1fr 1fr}.card{flex-basis:78vw}.arrow{width:40px;height:40px}}
+@media(max-width:900px){section{padding:70px var(--pad)}#hero{grid-template-columns:1fr;min-height:0;padding-top:30px}#about{grid-template-columns:1fr;gap:28px}.steps{grid-template-columns:1fr 1fr}.card{flex-basis:78vw}.arrow{width:40px;height:40px}}
 @media(prefers-reduced-motion:reduce){.b{transform:none!important;animation:none!important}.t{opacity:1!important;animation:none!important}#hero h1,#hero p,#hero .cta{opacity:1;transform:none;transition:none}}
 </style></head><body>
-<header><a href="#" class="logo">BUILTY</a><nav><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#process">Процесс</a><a href="#contact">Контакт</a></nav><a href="https://t.me/builty" class="btn">Написать</a></header>
+<header><button class="mbtn" id="mb" aria-expanded="false" aria-controls="menu"><i></i><span id="mbt">Меню</span></button><a href="#" class="logo">BUILTY</a><a href="https://t.me/builty" class="btn">Написать</a></header>
+<nav id="menu"><a href="#about">О нас</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#process">Процесс</a><a href="#contact">Контакт</a></nav>
 
 <section id="hero"><div class="hl"><h1>Builty</h1><p>Строим цифровые продукты нового поколения.</p><div class="cta"><a href="https://t.me/builty" class="btn accent">Оставить заявку</a></div></div>
 <div id="scene" title="Повторить"><svg viewBox="0 0 120 100" id="svg" aria-hidden="true"></svg></div></section>
@@ -122,6 +130,11 @@ function play(){const hero=$('hero');hero.classList.remove('done');svg.classList
  const total=build();void svg.getBoundingClientRect();svg.classList.add('play');
  clearTimeout(play.t);play.t=setTimeout(()=>hero.classList.add('done'),total*1000)}
 $('scene').onclick=play;play();
+
+const mb=$('mb'),mn=$('menu');
+function tg(o){mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);$('mbt').textContent=o?'Закрыть':'Меню';document.body.style.overflow=o?'hidden':''}
+mb.onclick=()=>tg(!mn.classList.contains('open'));
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>tg(false));
 
 const SV=[["Корпоративные сайты","Многостраничные сайты с каталогом, блогом и SEO-структурой. Быстро, чисто, понятно клиентам.","сайт с заявками в вашу почту или CRM"],
 ["Лендинги","Одностраничные сайты под рекламу и запуск услуги.","страница, которая собирает заявки"],
